@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AA2 Graphic Organizer - Bucaramanga</title>
+    <style>
+        :root {
+            --bg: #eef4f8;
+            --panel: rgba(255, 255, 255, 0.9);
+            --panel-strong: #ffffff;
+            --ink: #14213d;
+            --muted: #52627a;
+            --line: #d8e1ea;
+            --teal: #0f766e;
+            --teal-soft: #ccfbf1;
+            --emerald: #0f9d58;
+            --amber: #d97706;
+            --rose: #e11d48;
+            --indigo: #4338ca;
+            --shadow: 0 20px 60px rgba(20, 33, 61, 0.12);
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(15, 118, 110, 0.14), transparent 26%),
+                radial-gradient(circle at top right, rgba(67, 56, 202, 0.12), transparent 24%),
+                linear-gradient(180deg, #f8fbfd 0%, var(--bg) 100%);
+        }
+
+        .shell {
+            min-height: 100vh;
+        }
+
+        .hero {
+            background:
+                linear-gradient(135deg, rgba(8, 47, 73, 0.98), rgba(15, 118, 110, 0.94)),
+                #083344;
+            color: #fff;
+            padding: 48px 20px 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: auto -80px -80px auto;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-inner,
+        .content,
+        .footer-inner {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .hero-top {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 18px 0 12px;
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+
+        .hero p {
+            margin: 0;
+            color: rgba(240, 249, 255, 0.9);
+            line-height: 1.7;
+            max-width: 720px;
+        }
+
+        .identity,
+        .message,
+        .toolbar,
+        .summary-card,
+        .card {
+            backdrop-filter: blur(10px);
+        }
+
+        .identity {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .identity small,
+        .message strong {
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.74rem;
+            margin-bottom: 8px;
+            color: #c7f9f1;
+        }
+
+        .identity h2 {
+            margin: 0 0 8px;
+            font-size: 1.35rem;
+        }
+
+        .identity p {
+            color: #e2f6f2;
+        }
+
+        .message {
+            margin-top: 28px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+
+        .message blockquote {
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #e8fef7;
+        }
+
+        .content {
+            padding: 36px 0 56px;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            background: var(--panel);
+            border: 1px solid rgba(20, 33, 61, 0.08);
+            border-radius: 20px;
+            padding: 16px 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .filters,
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        button {
+            font: inherit;
+            border: 0;
+            border-radius: 999px;
+            padding: 11px 16px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        .filter-btn {
+            background: #ffffff;
+            color: var(--muted);
+            border: 1px solid var(--line);
+            box-shadow: 0 8px 16px rgba(20, 33, 61, 0.06);
+        }
+
+        .filter-btn.active {
+            color: #fff;
+            background: var(--ink);
+            border-color: var(--ink);
+        }
+
+        .print-btn,
+        .reset-btn {
+            color: #fff;
+            box-shadow: 0 10px 24px rgba(20, 33, 61, 0.16);
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, var(--teal), var(--indigo));
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #334155, #1e293b);
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(67, 56, 202, 0.08)), var(--panel-strong);
+            border: 1px solid rgba(20, 33, 61, 0.08);
+            border-radius: var(--radius);
+            padding: 26px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .summary-card p {
+            margin: 8px 0 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            grid-column: span 6;
+            background: var(--panel);
+            border: 1px solid rgba(20, 33, 61, 0.08);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 62px rgba(20, 33, 61, 0.14);
+        }
+
+        .card.hidden {
+            display: none;
+        }
+
+        .card[data-sphere="social"],
+        .card[data-sphere="political"] {
+            grid-column: span 6;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            margin-bottom: 18px;
+        }
+
+        .environmental .tag {
+            background: #e8fff4;
+            color: var(--emerald);
+        }
+
+        .economic .tag {
+            background: #fff3db;
+            color: var(--amber);
+        }
+
+        .social .tag {
+            background: #ffe4ec;
+            color: var(--rose);
+        }
+
+        .political .tag {
+            background: #e6e8ff;
+            color: var(--indigo);
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            font-size: 1.55rem;
+        }
+
+        .card p {
+            margin: 0 0 18px;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .detail-box {
+            border-left: 4px solid currentColor;
+            border-radius: 18px;
+            padding: 18px 18px 18px 20px;
+            background: rgba(255, 255, 255, 0.7);
+            margin-top: 16px;
+        }
+
+        .detail-box h4 {
+            margin: 0 0 10px;
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .detail-box ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .chart {
+            margin-top: 24px;
+            background: rgba(248, 250, 252, 0.9);
+            border: 1px solid rgba(20, 33, 61, 0.08);
+            border-radius: 20px;
+            padding: 18px;
+        }
+
+        .chart h4 {
+            margin: 0 0 14px;
+            font-size: 0.95rem;
+            color: var(--ink);
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 18px;
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .swatch {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .donut {
+            width: min(260px, 100%);
+            aspect-ratio: 1 / 1;
+            margin: 4px auto 0;
+            border-radius: 50%;
+            background:
+                conic-gradient(
+                    #d97706 0 58%,
+                    #3b82f6 58% 91%,
+                    #fb7185 91% 100%
+                );
+            position: relative;
+            box-shadow: inset 0 0 0 1px rgba(20, 33, 61, 0.08);
+        }
+
+        .donut::after {
+            content: "58%\A Informal Labor";
+            white-space: pre;
+            position: absolute;
+            inset: 24%;
+            border-radius: 50%;
+            background: #fff;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            font-weight: 800;
+            color: var(--ink);
+            box-shadow: inset 0 0 0 1px rgba(20, 33, 61, 0.06);
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(20, 33, 61, 0.08);
+            border-radius: 18px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.4rem;
+        }
+
+        .stat small {
+            color: var(--muted);
+        }
+
+        .cta {
+            grid-column: 1 / -1;
+            background:
+                linear-gradient(135deg, rgba(15, 118, 110, 0.98), rgba(15, 23, 42, 0.98)),
+                #0f172a;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: "Community";
+            position: absolute;
+            right: 18px;
+            top: 22px;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.08);
+            letter-spacing: -0.04em;
+        }
+
+        .pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .pill {
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            padding: 18px 0 36px;
+        }
+
+        .footer-inner {
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.94rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero-top,
+            .grid,
+            .stat-row {
+                grid-template-columns: 1fr;
+            }
+
+            .card,
+            .card[data-sphere="social"],
+            .card[data-sphere="political"] {
+                grid-column: 1 / -1;
+            }
+
+            .toolbar {
+                align-items: stretch;
+            }
+
+            .filters,
+            .actions {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .hero {
+                padding-top: 34px;
+            }
+
+            .content {
+                padding-top: 24px;
+            }
+
+            .card,
+            .summary-card,
+            .identity,
+            .message {
+                padding: 20px;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .filters,
+            .actions {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .stat-row {
+                gap: 10px;
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .hero,
+            .summary-card,
+            .card,
+            .toolbar {
+                box-shadow: none;
+                backdrop-filter: none;
+            }
+
+            .toolbar {
+                display: none;
+            }
+
+            .content {
+                padding-top: 16px;
+            }
+
+            .card,
+            .summary-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <header class="hero">
+            <div class="hero-inner">
+                <div class="hero-top">
+                    <div>
+                        <span class="eyebrow">AA2-EV01 | Graphic Organizer</span>
+                        <h1>Neglected Global Challenges in Bucaramanga</h1>
+                        <p>
+                            This interactive mentefact presents four major dimensions of concern in Bucaramanga:
+                            environmental pressure, labor informality, weakened social trust, and political inefficiency.
+                            The goal is to show how local problems connect to wider global challenges and why community action matters.
+                        </p>
+                    </div>
+
+                    <aside class="identity">
+                        <small>Apprentice Information</small>
+                        <h2>Xavier Blanco</h2>
+                        <p>English Does Work - Level 13</p>
+                        <p>SENA virtual learning evidence</p>
+                    </aside>
+                </div>
+
+                <section class="message">
+                    <strong>Contextualization Message</strong>
+                    <blockquote>
+                        "Bucaramanga is a growing city, but it still faces environmental, economic, social,
+                        and political difficulties. Understanding these issues helps us reflect on our role
+                        as citizens and on the importance of sustainable and responsible decision-making."
+                    </blockquote>
+                </section>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="toolbar" aria-label="Page tools">
+                <div class="filters" aria-label="Filter by sphere">
+                    <button class="filter-btn active" data-filter="all" type="button">Show all</button>
+                    <button class="filter-btn" data-filter="environmental" type="button">Environmental</button>
+                    <button class="filter-btn" data-filter="economic" type="button">Economic</button>
+                    <button class="filter-btn" data-filter="social" type="button">Social</button>
+                    <button class="filter-btn" data-filter="political" type="button">Political</button>
+                </div>
+
+                <div class="actions">
+                    <button class="reset-btn" id="focusSummary" type="button">Go to summary</button>
+                    <button class="print-btn" id="printPage" type="button">Print / Save PDF</button>
+                </div>
+            </section>
+
+            <section class="summary-card" id="summaryCard">
+                <h2 id="summaryTitle">General overview</h2>
+                <p id="summaryText">
+                    This organizer groups the main local concerns into four spheres. Use the filter buttons to focus on one category.
+                    Each card includes a short explanation, visible evidence, and direct consequences for the community.
+                </p>
+            </section>
+
+            <section class="grid" id="cardsContainer">
+                <article class="card environmental" data-sphere="environmental">
+                    <div class="tag"><span>ENV</span><span>Environmental Sphere</span></div>
+                    <h3>I. The Santurban Paramo Threat</h3>
+                    <p>
+                        One of the most serious environmental concerns is the threat to the Santurban Paramo.
+                        This ecosystem is essential for water supply in the region. At the same time, air pollution
+                        continues to affect daily life because of traffic and an aging transportation system.
+                    </p>
+
+                    <div class="detail-box" style="color: var(--emerald);">
+                        <h4>Consequences and Effects</h4>
+                        <ul>
+                            <li>Possible damage to high-mountain ecosystems.</li>
+                            <li>Water security risks for more than one million people.</li>
+                            <li>More respiratory illnesses in children and older adults.</li>
+                        </ul>
+                    </div>
+
+                    <div class="chart">
+                        <h4>Air Quality Trend (PM2.5 index)</h4>
+                        <svg viewBox="0 0 520 250" role="img" aria-label="Line chart showing a rising air quality pollution index from 2019 to 2024">
+                            <rect x="0" y="0" width="520" height="250" rx="18" fill="#f8fafc"></rect>
+                            <g stroke="#cbd5e1" stroke-width="1">
+                                <line x1="60" y1="30" x2="60" y2="200"></line>
+                                <line x1="60" y1="200" x2="470" y2="200"></line>
+                                <line x1="60" y1="160" x2="470" y2="160"></line>
+                                <line x1="60" y1="120" x2="470" y2="120"></line>
+                                <line x1="60" y1="80" x2="470" y2="80"></line>
+                                <line x1="60" y1="40" x2="470" y2="40"></line>
+                            </g>
+                            <g fill="#64748b" font-size="12">
+                                <text x="24" y="204">0</text>
+                                <text x="20" y="164">20</text>
+                                <text x="20" y="124">40</text>
+                                <text x="20" y="84">60</text>
+                                <text x="20" y="44">80</text>
+                                <text x="70" y="222">2019</text>
+                                <text x="145" y="222">2020</text>
+                                <text x="220" y="222">2021</text>
+                                <text x="295" y="222">2022</text>
+                                <text x="370" y="222">2023</text>
+                                <text x="445" y="222">2024</text>
+                            </g>
+                            <polyline
+                                fill="rgba(15, 157, 88, 0.12)"
+                                stroke="none"
+                                points="80,126 155,137 230,112 305,99 380,85 455,71 455,200 80,200">
+                            </polyline>
+                            <polyline
+                                fill="none"
+                                stroke="#0f9d58"
+                                stroke-width="4"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                points="80,126 155,137 230,112 305,99 380,85 455,71">
+                            </polyline>
+                            <g fill="#0f9d58">
+                                <circle cx="80" cy="126" r="5"></circle>
+                                <circle cx="155" cy="137" r="5"></circle>
+                                <circle cx="230" cy="112" r="5"></circle>
+                                <circle cx="305" cy="99" r="5"></circle>
+                                <circle cx="380" cy="85" r="5"></circle>
+                                <circle cx="455" cy="71" r="5"></circle>
+                            </g>
+                        </svg>
+                    </div>
+                </article>
+
+                <article class="card economic" data-sphere="economic">
+                    <div class="tag"><span>ECO</span><span>Economic Sphere</span></div>
+                    <h3>II. Labor Informality</h3>
+                    <p>
+                        Bucaramanga shows an economic contradiction. Even when unemployment changes over time,
+                        many workers remain in informal jobs. This situation limits stability, reduces access
+                        to benefits, and slows long-term economic development.
+                    </p>
+
+                    <div class="detail-box" style="color: var(--amber);">
+                        <h4>Consequences and Effects</h4>
+                        <ul>
+                            <li>Workers often lack formal contracts and health protection.</li>
+                            <li>Income inequality grows between sectors of the population.</li>
+                            <li>Public investment capacity becomes weaker because tax collection is lower.</li>
+                        </ul>
+                    </div>
+
+                    <div class="chart">
+                        <h4>Employment Composition</h4>
+                        <div class="donut" aria-label="Doughnut chart representing informal labor, formal labor, and unemployment"></div>
+                        <div class="legend">
+                            <span><i class="swatch" style="background:#d97706;"></i>58% Informal market workers</span>
+                            <span><i class="swatch" style="background:#3b82f6;"></i>33% Formal corporate labor</span>
+                            <span><i class="swatch" style="background:#fb7185;"></i>9% Unemployed population</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card social" data-sphere="social">
+                    <div class="tag"><span>SOC</span><span>Social and Cultural Sphere</span></div>
+                    <h3>III. Social Trust and Public Space</h3>
+                    <p>
+                        Urban insecurity and the deterioration of public spaces reduce social trust. When people
+                        feel unsafe or disconnected, community participation decreases and shared identity becomes weaker.
+                    </p>
+
+                    <div class="detail-box" style="color: var(--rose);">
+                        <h4>Main Effect</h4>
+                        <ul>
+                            <li>Daily interactions are shaped by fear, mistrust, and isolation.</li>
+                        </ul>
+                    </div>
+
+                    <div class="chart">
+                        <h4>Perception Score (1 to 10)</h4>
+                        <svg viewBox="0 0 520 320" role="img" aria-label="Radar chart showing low scores in community trust, security perception, public space quality, and civic participation">
+                            <rect x="0" y="0" width="520" height="320" rx="18" fill="#f8fafc"></rect>
+                            <g transform="translate(260 160)">
+                                <polygon points="0,-100 95,0 0,100 -95,0" fill="none" stroke="#cbd5e1"></polygon>
+                                <polygon points="0,-75 71,0 0,75 -71,0" fill="none" stroke="#dbe3ec"></polygon>
+                                <polygon points="0,-50 48,0 0,50 -48,0" fill="none" stroke="#e4ebf2"></polygon>
+                                <polygon points="0,-25 24,0 0,25 -24,0" fill="none" stroke="#edf2f7"></polygon>
+                                <line x1="0" y1="-100" x2="0" y2="100" stroke="#cbd5e1"></line>
+                                <line x1="-95" y1="0" x2="95" y2="0" stroke="#cbd5e1"></line>
+                                <polygon points="0,-40 29,0 0,50 -19,0" fill="rgba(225, 29, 72, 0.22)" stroke="#e11d48" stroke-width="3"></polygon>
+                                <circle cx="0" cy="-40" r="4" fill="#e11d48"></circle>
+                                <circle cx="29" cy="0" r="4" fill="#e11d48"></circle>
+                                <circle cx="0" cy="50" r="4" fill="#e11d48"></circle>
+                                <circle cx="-19" cy="0" r="4" fill="#e11d48"></circle>
+                            </g>
+                            <g fill="#475569" font-size="13" font-weight="600">
+                                <text x="218" y="28">Community Trust</text>
+                                <text x="392" y="166">Public Space Quality</text>
+                                <text x="222" y="300">Civic Participation</text>
+                                <text x="30" y="166">Security Perception</text>
+                            </g>
+                        </svg>
+                    </div>
+                </article>
+
+                <article class="card political" data-sphere="political">
+                    <div class="tag"><span>POL</span><span>Political Sphere</span></div>
+                    <h3>IV. Administrative Inefficiency</h3>
+                    <p>
+                        Corruption, weak execution, and lack of transparency can stop essential projects. This
+                        creates frustration, traffic problems, and a sense of distance between citizens and institutions.
+                    </p>
+
+                    <div class="detail-box" style="color: var(--indigo);">
+                        <h4>Main Effect</h4>
+                        <ul>
+                            <li>Young people may become politically apathetic and less involved in public decisions.</li>
+                        </ul>
+                    </div>
+
+                    <div class="chart">
+                        <h4>Assigned Budget vs. Real Execution</h4>
+                        <svg viewBox="0 0 520 290" role="img" aria-label="Bar chart comparing assigned budget and actual execution in four public sectors">
+                            <rect x="0" y="0" width="520" height="290" rx="18" fill="#f8fafc"></rect>
+                            <g stroke="#cbd5e1" stroke-width="1">
+                                <line x1="60" y1="30" x2="60" y2="228"></line>
+                                <line x1="60" y1="228" x2="470" y2="228"></line>
+                                <line x1="60" y1="178" x2="470" y2="178"></line>
+                                <line x1="60" y1="128" x2="470" y2="128"></line>
+                                <line x1="60" y1="78" x2="470" y2="78"></line>
+                            </g>
+                            <g fill="#64748b" font-size="12">
+                                <text x="26" y="232">0</text>
+                                <text x="16" y="182">25</text>
+                                <text x="16" y="132">50</text>
+                                <text x="16" y="82">75</text>
+                                <text x="10" y="32">100</text>
+                            </g>
+                            <g>
+                                <rect x="88" y="30" width="26" height="198" fill="#e2e8f0"></rect>
+                                <rect x="118" y="139" width="26" height="89" fill="#4338ca"></rect>
+                                <rect x="188" y="30" width="26" height="198" fill="#e2e8f0"></rect>
+                                <rect x="218" y="188" width="26" height="40" fill="#4338ca"></rect>
+                                <rect x="288" y="30" width="26" height="198" fill="#e2e8f0"></rect>
+                                <rect x="318" y="109" width="26" height="119" fill="#4338ca"></rect>
+                                <rect x="388" y="30" width="26" height="198" fill="#e2e8f0"></rect>
+                                <rect x="418" y="159" width="26" height="69" fill="#4338ca"></rect>
+                            </g>
+                            <g fill="#475569" font-size="12" text-anchor="middle">
+                                <text x="116" y="252">Roads</text>
+                                <text x="216" y="252">Traffic</text>
+                                <text x="316" y="252">Housing</text>
+                                <text x="416" y="252">Health</text>
+                            </g>
+                        </svg>
+                        <div class="legend">
+                            <span><i class="swatch" style="background:#e2e8f0;"></i>Assigned budget</span>
+                            <span><i class="swatch" style="background:#4338ca;"></i>Actual execution</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card cta">
+                    <div class="tag" style="background: rgba(255,255,255,0.14); color: #d5fff8;">
+                        <span>ACT</span><span>Synthesis and Call to Action</span>
+                    </div>
+                    <h3>Why this topic matters</h3>
+                    <p style="color: rgba(255,255,255,0.88);">
+                        These challenges are interconnected. Environmental damage affects health, economic instability
+                        weakens families, social mistrust reduces cooperation, and political inefficiency delays solutions.
+                        For this reason, citizens need information, participation, and responsible leadership.
+                    </p>
+                    <div class="stat-row">
+                        <div class="stat">
+                            <strong>4</strong>
+                            <small>Main spheres analyzed</small>
+                        </div>
+                        <div class="stat">
+                            <strong>1</strong>
+                            <small>Shared community impact</small>
+                        </div>
+                        <div class="stat">
+                            <strong>100%</strong>
+                            <small>Need for civic action</small>
+                        </div>
+                    </div>
+                    <div class="pill-group">
+                        <span class="pill">Independent participation</span>
+                        <span class="pill">Critical thinking</span>
+                        <span class="pill">Local awareness</span>
+                        <span class="pill">Global responsibility</span>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-inner">
+                Prepared for SENA - English Does Work 13 | Interactive offline HTML evidence
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const summaries = {
+            all: {
+                title: "General overview",
+                text: "This organizer groups the main local concerns into four spheres. Use the filter buttons to focus on one category. Each card includes a short explanation, visible evidence, and direct consequences for the community."
+            },
+            environmental: {
+                title: "Environmental focus",
+                text: "The environmental sphere highlights the pressure on the Santurban Paramo and the increase in air pollution. These issues threaten water resources, public health, and ecological balance."
+            },
+            economic: {
+                title: "Economic focus",
+                text: "The economic sphere shows how labor informality affects stability and access to rights. It also reduces institutional strength because the local economy becomes less protected and less productive."
+            },
+            social: {
+                title: "Social focus",
+                text: "The social sphere emphasizes insecurity, weak community trust, and reduced participation. When people stop feeling ownership of public spaces, the social fabric becomes fragile."
+            },
+            political: {
+                title: "Political focus",
+                text: "The political sphere presents the gap between plans and execution. Without transparency and efficiency, infrastructure and public services do not improve at the pace citizens need."
+            }
+        };
+
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const cards = document.querySelectorAll(".card[data-sphere]");
+        const summaryTitle = document.getElementById("summaryTitle");
+        const summaryText = document.getElementById("summaryText");
+        const focusSummary = document.getElementById("focusSummary");
+        const printPage = document.getElementById("printPage");
+
+        function applyFilter(filter) {
+            cards.forEach((card) => {
+                const match = filter === "all" || card.dataset.sphere === filter;
+                card.classList.toggle("hidden", !match);
+            });
+
+            filterButtons.forEach((button) => {
+                button.classList.toggle("active", button.dataset.filter === filter);
+            });
+
+            summaryTitle.textContent = summaries[filter].title;
+            summaryText.textContent = summaries[filter].text;
+        }
+
+        filterButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                applyFilter(button.dataset.filter);
+            });
+        });
+
+        focusSummary.addEventListener("click", () => {
+            document.getElementById("summaryCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        printPage.addEventListener("click", () => {
+            window.print();
+        });
+
+        applyFilter("all");
+    </script>
+</body>
+</html>
